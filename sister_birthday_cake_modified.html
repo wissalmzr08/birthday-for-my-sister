@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f1e9">
+<title>A Little Birthday Wish</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--cream:#f7f1e9;--paper:#fffdf9;--ink:#51483f;--muted:#9b8f82;--rose:#d8aaa2;--sage:#a9b6a1;--gold:#c7a96b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;z-index:-1;background-image:radial-gradient(#b7a58e .65px,transparent .65px);background-size:13px 13px}
+button{font:inherit;cursor:pointer}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:70px 22px;position:relative;overflow:hidden}
+.hero-inner{max-width:760px;position:relative;z-index:2}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+h1,h2,.script{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(3.5rem,10vw,7.2rem);line-height:.98;margin:25px 0 20px;letter-spacing:-.055em}
+h1 em{color:#bd8f87;font-weight:500}
+.subtitle{font-size:1rem;line-height:1.8;color:#83776b;max-width:460px;margin:0 auto 30px}
+.primary,.soft-button{border:0;border-radius:99px;padding:14px 24px;background:#65735e;color:white;letter-spacing:.04em;box-shadow:0 8px 22px #65735e26;transition:.25s}
+.primary:hover,.soft-button:hover{transform:translateY(-3px);box-shadow:0 12px 26px #65735e38}
+.float{position:absolute;color:#c6a9a0;opacity:.8;animation:drift 6s ease-in-out infinite}
+.f1{top:17%;left:13%;font-size:2.4rem}.f2{right:14%;top:25%;font-size:1.7rem;animation-delay:-2s}.f3{bottom:17%;right:18%;font-size:2rem;animation-delay:-3s}.f4{bottom:20%;left:16%;font-size:1.3rem;animation-delay:-1s}
+@keyframes drift{50%{transform:translateY(-15px) rotate(8deg)}}
+section{padding:90px 22px}
+.section-inner{max-width:900px;margin:auto;text-align:center}
+.kicker{color:#a18d7b;letter-spacing:.22em;text-transform:uppercase;font-size:.68rem}
+h2{font-size:clamp(2.3rem,5vw,4rem);margin:13px 0 18px;line-height:1.1}
+.lead{color:#887d72;line-height:1.85;max-width:570px;margin:0 auto}
+.note-card{max-width:660px;margin:38px auto 0;background:var(--paper);padding:clamp(28px,6vw,55px);border:1px solid #e9dfd2;box-shadow:0 18px 55px #74634b0d;transform:rotate(-.5deg);position:relative}
+.note-card:before{content:"✧";position:absolute;top:17px;right:22px;color:var(--gold);font-size:1.4rem}
+.note-card p{line-height:1.9;color:#776c61}
+.note-card .script{font-size:1.7rem;color:#a77d75}
+.gift-area{display:grid;place-items:center;margin:35px auto 0;min-height:180px}
+.gift{font-size:5rem;border:0;background:transparent;filter:drop-shadow(0 10px 10px #a18d7b26);transition:.3s}
+.gift:hover{transform:translateY(-8px) rotate(-7deg)}
+.hidden-message{max-width:540px;margin:20px auto 0;padding:24px;background:#fffdf9;border:1px solid #e9dfd2;display:none;line-height:1.8;animation:appear .6s ease}
+.hidden-message.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* A little illustrated birthday cake */
+.cake{font-size:initial;margin:34px auto 22px;display:flex;justify-content:center;align-items:flex-end;position:relative;width:min(340px,90vw);height:245px;transition:.5s}
+.cake-scene{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(0 13px 12px #8d78652b)}
+.candles{height:76px;display:flex;align-items:flex-end;justify-content:center;gap:13px;position:relative;z-index:3;margin-bottom:-3px}
+.candle{height:58px;width:10px;border-radius:5px 5px 2px 2px;background:repeating-linear-gradient(135deg,#fff8ec 0 7px,#d9aaa0 7px 11px);position:relative;box-shadow:inset -2px 0 2px #b98c8033}
+.flame{position:absolute;left:50%;top:-19px;transform:translateX(-50%);width:10px;height:17px;border-radius:60% 40% 55% 45%;background:radial-gradient(ellipse at 50% 70%,#fff5bd 0 25%,#ffd16d 48%,#ed9860 75%);box-shadow:0 0 13px #ffc96a99;animation:flicker .8s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes flicker{from{rotate:-5deg;scale:.92 1}to{rotate:5deg;scale:1.06 .94}}
+.cake-top{width:205px;height:43px;border-radius:50%;background:#fff0dc;border:5px solid #e6b9ad;position:relative;z-index:2;margin-bottom:-17px;box-shadow:inset 0 -7px #edc9b9}
+.cake-top:before{content:"";position:absolute;left:18px;right:18px;top:7px;height:12px;border-radius:50%;background:#f7d9c8}
+.cake-layer{width:235px;height:65px;background:linear-gradient(90deg,#e7b6a8,#f5d7c5 22%,#f8e4d2 78%,#dfa99d);border-radius:13px 13px 20px 20px;position:relative;z-index:1;border-bottom:9px solid #d99f95;box-shadow:inset 0 -8px #f8e2d2}
+.cake-layer:before{content:"";position:absolute;top:-5px;left:0;right:0;height:20px;background:#fff2e5;border-radius:50%;box-shadow:0 5px 0 #e8b9ad}
+.cake-layer:after{content:"";position:absolute;top:5px;left:25px;width:12px;height:22px;background:#fff2e5;border-radius:0 0 10px 10px;box-shadow:48px 2px 0 -1px #fff2e5,96px -1px 0 #fff2e5,145px 2px 0 -1px #fff2e5}
+.cake-bottom{width:275px;height:67px;background:linear-gradient(90deg,#dca69b,#f2d1bf 20%,#f8e4d2 78%,#dca69b);border-radius:14px 14px 22px 22px;border-bottom:10px solid #c98f87;position:relative;margin-top:-1px;box-shadow:inset 0 -8px #f7dfce}
+.cake-bottom:before{content:"";position:absolute;top:-8px;left:0;right:0;height:24px;border-radius:50%;background:#fff0df}
+.cake-bottom:after{content:"✿  ♡  ✿";position:absolute;left:0;right:0;top:22px;text-align:center;color:#b77e78;font-size:18px;letter-spacing:12px}
+.cake-plate{width:310px;height:15px;border-radius:50%;background:linear-gradient(#fffdf8,#d8c8b7);border:2px solid #e6d8c8;margin-top:-2px}
+.cake.off .flame{opacity:0;animation:none}
+.cake.off .cake-scene{transform:scale(.97);transition:.5s}
+.cake-scene{transition:.5s}
+
+.candle-note{color:#928477;font-size:.9rem;margin:0 auto 20px}
+.soft-button{background:#c49a91;color:white}
+.wish{background:#ece9df}
+.wish-star{font-size:3.2rem;color:#b99b61;margin:20px 0;display:inline-block;transition:.5s}
+.wish-star.glow{filter:drop-shadow(0 0 14px #d5b56e);transform:rotate(25deg) scale(1.2)}
+footer{text-align:center;padding:42px 20px 55px;color:#9a8e82;font-size:.8rem;letter-spacing:.04em}
+footer span{color:#bd8f87}
+.sparkle{position:fixed;pointer-events:none;z-index:10;font-size:16px;animation:pop 1.2s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-85px) scale(1.4)}}
+
+.family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:700px;margin:38px auto 0;text-align:left}
+.family-card{background:var(--paper);border:1px solid #e9dfd2;padding:30px 27px;box-shadow:0 15px 45px #74634b0a}
+.family-icon{font-size:2rem;margin-bottom:18px}
+.family-card .script{font-size:1.55rem;color:#a77d75}
+.family-card p{color:#83776b;line-height:1.8;font-size:.94rem}
+.family-signoff{margin:30px auto 0;color:#9a8278;font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;max-width:600px}
+@media(max-width:600px){.family-grid{grid-template-columns:1fr}.family-card{padding:25px}}
+
+@media(max-width:600px){.f1{left:6%;top:14%}.f2{right:7%;top:20%}.f3{right:8%;bottom:12%}.f4{left:7%;bottom:14%}section{padding:70px 18px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="float f1">✧</span><span class="float f2">♡</span><span class="float f3">✦</span><span class="float f4">❀</span>
+  <div class="hero-inner">
+    <div class="eyebrow">A little page, made with love</div>
+    <h1>Happy Birthday,<br><em>dear sister.</em></h1>
+    <p class="subtitle">Today deserves a little extra magic. So here's a tiny corner of the universe, made just to celebrate you.</p>
+    <button class="primary" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Come on in&nbsp; ✧</button>
+  </div>
+</header>
+
+<section id="letter">
+  <div class="section-inner">
+    <div class="kicker">A note for you</div>
+    <h2>One of my favourite people.</h2>
+    <p class="lead">Some people make ordinary days feel softer, warmer, and a little more beautiful. You're one of those people.</p>
+    <div class="note-card">
+      <div class="script">To my lovely sister,</div>
+      <p>Happy birthday! I hope this new chapter brings you peaceful mornings, unexpected little joys, beautiful opportunities, and all the love your heart can hold.</p>
+      <p>May you always find reasons to laugh, courage for every new beginning, and magic in the smallest moments. Never forget how special you are and how much you mean to me.</p>
+      <p class="script">You deserve the loveliest things. ♡</p>
+      <p style="font-size:.8rem;color:#a39486;margin-bottom:0">With all my love, always.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section>
+  <div class="section-inner">
+    <div class="kicker">The beautiful life you've built</div>
+    <h2>Your own little universe.</h2>
+    <p class="lead">You bring so much love into the lives around you. And there's something especially lovely about the little world you and your family share.</p>
+    <div class="family-grid">
+      <div class="family-card">
+        <div class="family-icon">🌷</div>
+        <div class="script">A wonderful sister</div>
+        <p>To me, you'll always be my big sister — someone I admire, care about, and feel lucky to have in my life.</p>
+      </div>
+      <div class="family-card">
+        <div class="family-icon">☀️</div>
+        <div class="script">A lovely mama</div>
+        <p>Your little boy and girl are so lucky to have your love, your care, and all the little moments that make a home feel like home.</p>
+      </div>
+    </div>
+    <p class="family-signoff">I hope life gives back to you all the warmth you give to everyone else. ♡</p>
+  </div>
+</section>
+
+<section class="wish">
+  <div class="section-inner">
+    <div class="kicker">Make a wish</div>
+    <h2>One more year of wonder.</h2>
+    <div class="cake" id="cake" aria-label="A decorated birthday cake with candles">
+      <div class="cake-scene">
+        <div class="candles">
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-layer"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+    </div>
+    <p class="candle-note" id="candleText">Close your eyes, make a wish, then tap the button.</p>
+    <button class="soft-button" id="wishButton" onclick="makeWish()">I made a wish ✨</button>
+    <div style="height:14px"></div><span class="wish-star" id="star">✦</span>
+  </div>
+</section>
+
+<footer>Made with <span>♡</span> for someone wonderful · Happy Birthday</footer>
+<script>
+function sparkle(x,y){
+  const symbols=['✦','✧','♡','·','✿'];
+  for(let i=0;i<12;i++){
+    const s=document.createElement('span');s.className='sparkle';s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left=(x+(Math.random()-.5)*180)+'px';s.style.top=(y+(Math.random()-.5)*60)+'px';
+    s.style.color=['#c49a91','#b3bea9','#c7a96b'][i%3];document.body.appendChild(s);setTimeout(()=>s.remove(),1300);
+  }
+}
+function makeWish(){
+  document.getElementById('cake').classList.add('off');
+  document.getElementById('candleText').textContent='The candles are out. May your wish find its way to you. ♡';
+  document.getElementById('wishButton').textContent='A wish sent to the stars';
+  document.getElementById('star').classList.add('glow');
+  sparkle(innerWidth/2,innerHeight*.72);
+}
+document.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;});
+</script>
+</body>
+</html>
